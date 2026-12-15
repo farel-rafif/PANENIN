@@ -36,7 +36,7 @@ async function masuk() {
       <Alert v-if="route.query.info" tipe="info">{{ route.query.info }}</Alert>
       <Alert v-if="aksi.galat.value">{{ aksi.galat.value }}</Alert>
       <div class="field"><label for="email">Email</label><input id="email" v-model="f.email" type="email" class="input" autocomplete="email" @keyup.enter="masuk" /></div>
-      <div class="field"><label for="pw">Kata sandi</label><input id="pw" v-model="f.password" type="password" class="input" autocomplete="current-password" @keyup.enter="masuk" /></div>
+      <div class="field"><label for="pw">Kata sandi</label><PasswordInput id="pw" v-model="f.password" autocomplete="current-password" @keyup.enter="masuk" /></div>
       <button class="btn btn-block" :disabled="aksi.sibuk.value" @click="masuk">{{ aksi.sibuk.value ? 'Memproses...' : 'Masuk' }}</button>
       <p class="center" style="margin-top: 20px">Belum punya akun? <RouterLink to="/daftar"><strong>Daftar di sini</strong></RouterLink></p>
     </div>

@@ -22,7 +22,7 @@ const MENU = {
     ['/toko/pengaduan', '✉️', 'Pengaduan']
   ],
   admin: [
-    ['/admin', '🏠', 'Dashboard'],
+    ['/admin', '🏠', 'Dasbor'],
     ['/admin/petani', '✅', 'Verifikasi Petani'],
     ['/admin/pembayaran', '💳', 'Transaksi & Pembayaran'],
     ['/admin/pengiriman', '🚚', 'Pengiriman'],

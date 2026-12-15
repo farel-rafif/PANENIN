@@ -43,8 +43,8 @@ async function ganti() {
       <h2>Ganti Kata Sandi</h2>
       <Alert v-if="a2.galat.value">{{ a2.galat.value }}</Alert>
       <Alert v-if="a2.pesan.value" tipe="ok">{{ a2.pesan.value }}</Alert>
-      <div class="field"><label>Kata sandi lama</label><input v-model="pw.password_lama" type="password" class="input" /></div>
-      <div class="field"><label>Kata sandi baru</label><input v-model="pw.password_baru" type="password" class="input" /></div>
+      <div class="field"><label>Kata sandi lama</label><PasswordInput v-model="pw.password_lama" autocomplete="current-password" /></div>
+      <div class="field"><label>Kata sandi baru</label><PasswordInput v-model="pw.password_baru" autocomplete="new-password" /></div>
       <button class="btn btn-outline" :disabled="a2.sibuk.value" @click="ganti">Ganti Kata Sandi</button>
     </div>
   </div>

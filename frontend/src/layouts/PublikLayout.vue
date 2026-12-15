@@ -23,9 +23,10 @@ function keluar() {
       </RouterLink>
 
       <nav class="nav" aria-label="Menu utama">
-        <RouterLink to="/marketplace">Marketplace</RouterLink>
+        <RouterLink to="/marketplace">Pasar Tani</RouterLink>
         <RouterLink to="/surplus">Panen Surplus</RouterLink>
         <RouterLink to="/peduli">Panen Peduli</RouterLink>
+        <RouterLink to="/tim">Profil Tim</RouterLink>
       </nav>
 
       <div class="kanan">
@@ -34,7 +35,7 @@ function keluar() {
           <span v-if="keranjang.jumlah" class="titik">{{ keranjang.jumlah }}</span>
         </RouterLink>
         <template v-if="auth.masuk">
-          <RouterLink :to="auth.beranda" class="btn btn-sm btn-outline gede">{{ auth.role === 'buyer' ? 'Akun Saya' : 'Dashboard' }}</RouterLink>
+          <RouterLink :to="auth.beranda" class="btn btn-sm btn-outline gede">{{ auth.role === 'buyer' ? 'Akun Saya' : 'Dasbor' }}</RouterLink>
           <a href="#" class="keluar gede" @click.prevent="keluar">Keluar</a>
         </template>
         <template v-else>
@@ -54,9 +55,11 @@ function keluar() {
         <p>Panen Lebih Mudah, Hasil Lebih Berharga.<br />Petani menjual langsung, pembeli mendapat hasil panen yang segar.</p>
       </div>
       <div class="foot-link">
-        <RouterLink to="/marketplace">Marketplace</RouterLink>
+        <RouterLink to="/marketplace">Pasar Tani</RouterLink>
         <RouterLink to="/surplus">Panen Surplus</RouterLink>
         <RouterLink to="/peduli">Panen Peduli</RouterLink>
+        <RouterLink to="/dampak">Dampak Sosial</RouterLink>
+        <RouterLink to="/tim">Profil Tim</RouterLink>
         <RouterLink to="/daftar">Jual hasil panen</RouterLink>
       </div>
     </div>

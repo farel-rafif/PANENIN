@@ -38,7 +38,7 @@ async function buat() {
 
 <template>
   <div class="wadah halaman">
-    <h1>Checkout</h1>
+    <h1>Pemesanan</h1>
     <Alert v-if="error">{{ error }}</Alert>
     <p v-if="memuat" class="muted">Memuat...</p>
     <Kosong v-else-if="!keranjang.items.length">Keranjang kosong. <RouterLink to="/marketplace">Belanja dulu</RouterLink></Kosong>

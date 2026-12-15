@@ -53,7 +53,7 @@ const hapus = (i) => aksi.jalankan(() => keranjang.hapus(i.produk_id));
       </div>
       <div class="card card-krem row-between sticky-bar">
         <div><span class="muted">Total belanja</span><div class="harga" style="font-size: 1.6rem">{{ rupiah(keranjang.total) }}</div></div>
-        <RouterLink to="/checkout" class="btn" :class="{ 'disabled': adaTidakTersedia }" :style="adaTidakTersedia ? 'pointer-events:none;opacity:.5' : ''">Lanjut ke Checkout</RouterLink>
+        <RouterLink to="/checkout" class="btn" :class="{ 'disabled': adaTidakTersedia }" :style="adaTidakTersedia ? 'pointer-events:none;opacity:.5' : ''">Lanjut ke Pemesanan</RouterLink>
       </div>
     </template>
   </div>

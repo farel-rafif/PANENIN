@@ -5,7 +5,8 @@ Kesalahan selalu berbentuk `{ "pesan": "..." }` dengan status HTTP yang sesuai (
 
 | Metode | Endpoint | Akses | Fungsi |
 |---|---|---|---|
-| GET | /health | publik | Cek server |
+| GET | /health(?db=1) | publik | Cek server (dan koneksi database) |
+| GET | /dampak | publik | Indikator dampak sosial dari database |
 | POST | /auth/registrasi | publik | Daftar (role buyer/farmer) |
 | POST | /auth/login | publik | Masuk, mengembalikan token |
 | GET | /auth/saya | login | Data akun |

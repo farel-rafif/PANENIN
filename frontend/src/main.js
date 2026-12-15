@@ -9,6 +9,7 @@ import StatusBadge from './components/StatusBadge.vue';
 import ProdukCard from './components/ProdukCard.vue';
 import UploadFoto from './components/UploadFoto.vue';
 import Kosong from './components/Kosong.vue';
+import PasswordInput from './components/PasswordInput.vue';
 import './assets/main.css';
 
 const app = createApp(App);
@@ -20,6 +21,7 @@ app.component('StatusBadge', StatusBadge);
 app.component('ProdukCard', ProdukCard);
 app.component('UploadFoto', UploadFoto);
 app.component('Kosong', Kosong);
+app.component('PasswordInput', PasswordInput);
 
 const auth = useAuth();
 const keranjang = useKeranjang();

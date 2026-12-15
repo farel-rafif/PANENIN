@@ -16,6 +16,8 @@ const routes = [
       { path: 'produk/:id', component: p('ProdukDetailPage') },
       { path: 'petani/:id', component: p('PetaniProfilPage') },
       { path: 'peduli', component: p('PeduliPage') },
+      { path: 'tim', component: p('TimPage') },
+      { path: 'dampak', component: p('DampakPage') },
       { path: 'login', component: p('LoginPage'), meta: { tamu: true } },
       { path: 'daftar', component: p('RegistrasiPage'), meta: { tamu: true } },
       // Pembeli

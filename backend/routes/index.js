@@ -1,8 +1,18 @@
 const router = require('express').Router();
 
-router.get('/health', (req, res) => {
-  res.json({ status: 'ok', app: 'PANENIN API', time: new Date().toISOString() });
-});
+const pool = require('../config/db');
+const h = require('../utils/asyncHandler');
+
+// /api/health?db=1 juga memeriksa koneksi ke database
+router.get('/health', h(async (req, res) => {
+  const hasil = { status: 'ok', app: 'PANENIN API', time: new Date().toISOString() };
+  if (req.query.db === '1') {
+    await pool.query('SELECT 1');
+    hasil.database = 'terhubung';
+  }
+  res.json(hasil);
+}));
+router.get('/dampak', require('../controllers/dampakController').ringkas);
 
 router.use('/auth', require('./authRoutes'));
 router.use('/pengguna', require('./penggunaRoutes'));

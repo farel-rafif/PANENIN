@@ -11,7 +11,8 @@
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed",
     "db:seed:demo": "npm --prefix backend run db:seed:demo",
-    "build": "npm --prefix frontend run build"
+    "build": "npm --prefix frontend run build",
+    "uji": "npm --prefix backend run uji --"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

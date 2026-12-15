@@ -24,3 +24,18 @@ Buka `https://<domain>/api/health`, lalu login admin dan jalankan checklist di d
 - Foto disimpan di database Neon (dikecilkan otomatis oleh browser, maks 2 MB). Untuk skala besar, pindahkan ke object storage.
 - Backup: aktifkan point-in-time restore/branching di Neon.
 - Batas ukuran body request Vercel sekitar 4,5 MB.
+
+## Memperbarui database setelah kode berubah
+Jika `database/schema.sql` berubah (misalnya kolom baru), jalankan sekali dari komputer Anda dengan `DATABASE_URL` yang menunjuk ke database online:
+`npm run db:migrate`. Setelah itu push ke GitHub agar Vercel mendeploy ulang.
+
+## Akses database untuk dosen (kredensial evaluasi)
+Buat role khusus baca di Neon (SQL Editor), jangan memberikan kredensial utama:
+```sql
+CREATE ROLE evaluator LOGIN PASSWORD '<kata-sandi-sementara>';
+GRANT CONNECT ON DATABASE neondb TO evaluator;
+GRANT USAGE ON SCHEMA public TO evaluator;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO evaluator;
+REVOKE SELECT (password_hash) ON pengguna FROM evaluator;
+```
+Sesuaikan nama database. Cantumkan host, port (5432), nama database, username, kata sandi sementara, dan status SSL (wajib) hanya di laporan, bukan di README.

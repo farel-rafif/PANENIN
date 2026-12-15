@@ -10,7 +10,7 @@ onMounted(jalankan);
 </script>
 
 <template>
-  <h1>Laporan Aktivitas</h1>
+  <div class="row-between"><h1>Laporan Aktivitas</h1><RouterLink to="/dampak" class="btn btn-outline btn-sm">Lihat indikator dampak sosial</RouterLink></div>
   <Alert v-if="error">{{ error }}</Alert>
   <p v-if="memuat" class="muted">Memuat...</p>
   <template v-else-if="d">

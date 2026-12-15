@@ -10,7 +10,7 @@ onMounted(jalankan);
 </script>
 
 <template>
-  <h1>Dashboard Admin</h1>
+  <h1>Dasbor Admin</h1>
   <Alert v-if="error">{{ error }}</Alert>
   <p v-if="memuat" class="muted">Memuat...</p>
   <template v-else-if="s">

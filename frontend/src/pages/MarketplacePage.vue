@@ -38,7 +38,7 @@ watch(() => f.kategori, () => terapkan());
 <template>
   <section class="page-head">
     <div class="wadah">
-      <h1>{{ surplus ? 'Panen Surplus' : 'Marketplace Pertanian' }}</h1>
+      <h1>{{ surplus ? 'Panen Surplus' : 'Pasar Tani' }}</h1>
       <p>{{ surplus ? 'Hasil panen berlebih dengan harga khusus. Masih segar, lebih hemat.' : 'Sayur, buah, beras, dan rempah langsung dari petani.' }}</p>
     </div>
   </section>

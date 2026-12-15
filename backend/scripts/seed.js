@@ -45,7 +45,10 @@ async function seedDasar() {
 
 async function seedDemo() {
   const kat = Object.fromEntries((await pool.query('SELECT id, slug FROM kategori')).rows.map((k) => [k.slug, k.id]));
-  const PASS = 'demo12345';
+  const PASS = process.env.DEMO_PASSWORD;
+  if (!PASS || PASS.length < 8 || PASS.startsWith('ganti_')) {
+    throw new Error('Isi DEMO_PASSWORD di backend/.env (minimal 8 karakter) untuk membuat data demo.');
+  }
 
   const petaniDemo = [
     { nama: 'Pak Budi', email: 'budi@demo.panenin.id', usaha: 'Kebun Pak Budi', kota: 'Padang', alamat: 'Jl. Raya Lubuk Minturun, Padang', kontak: '081200000001',
@@ -69,7 +72,7 @@ async function seedDemo() {
     const petaniId = p.rows[0].id;
     await pool.query(
       `UPDATE petani SET nama_usaha=$2, deskripsi=$3, alamat=$4, kota=$5, kontak=$6, status_verifikasi='terverifikasi' WHERE id=$1`,
-      [petaniId, pt.usaha, `${pt.usaha} menjual hasil panen segar langsung dari kebun.`, pt.alamat, pt.kota, pt.kontak]
+      [petaniId, pt.usaha, `${pt.usaha} menjual hasil panen segar langsung dari kebun. (Data simulasi untuk demonstrasi.)`, pt.alamat, pt.kota, pt.kontak]
     );
     for (const [nama, slug, harga, satuan, stok, desk, surplus, hs] of pt.produk) {
       const ada = await pool.query('SELECT id FROM produk WHERE petani_id=$1 AND nama=$2', [petaniId, nama]);
@@ -77,7 +80,7 @@ async function seedDemo() {
       const r = await pool.query(
         `INSERT INTO produk (petani_id, kategori_id, nama, deskripsi, harga, satuan, lokasi, is_surplus, harga_surplus)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
-        [petaniId, kat[slug], nama, desk, harga, satuan, pt.kota, surplus, hs]
+        [petaniId, kat[slug], nama, desk + ' (Data simulasi.)', harga, satuan, pt.kota, surplus, hs]
       );
       await pool.query('INSERT INTO stok_produk (produk_id, jumlah) VALUES ($1,$2)', [r.rows[0].id, stok]);
     }
@@ -86,13 +89,13 @@ async function seedDemo() {
       await pool.query(
         `INSERT INTO donasi (petani_id, nama_produk, deskripsi, jumlah, satuan, lokasi_ambil, batas_waktu)
          VALUES ($1,$2,$3,$4,'kg',$5, CURRENT_DATE + 14)`,
-        [petaniId, pt.produk[0][0], 'Masih layak konsumsi, hanya bentuknya kurang sempurna.', 20, pt.alamat]
+        [petaniId, pt.produk[0][0], 'Masih layak konsumsi, hanya bentuknya kurang sempurna. (Data simulasi.)', 20, pt.alamat]
       );
     }
   }
 
   await buatPengguna({ nama: 'Pembeli Demo', email: 'pembeli@demo.panenin.id', password: PASS, role: 'buyer', kota: 'Padang' });
-  console.log(`Data demo siap. Akun demo (kata sandi ${PASS}): budi@demo.panenin.id, siti@demo.panenin.id (petani), pembeli@demo.panenin.id (pembeli)`);
+  console.log('Data demo (SIMULASI) siap. Akun: budi@demo.panenin.id, siti@demo.panenin.id (petani), pembeli@demo.panenin.id (pembeli). Kata sandi sesuai DEMO_PASSWORD.');
 }
 
 (async () => {

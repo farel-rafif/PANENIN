@@ -37,7 +37,7 @@ async function daftar() {
       <div class="field"><label>Email</label><input v-model="f.email" type="email" class="input" autocomplete="email" /></div>
       <div class="field"><label>Nomor telepon / WhatsApp</label><input v-model="f.no_telepon" class="input" autocomplete="tel" /></div>
       <div class="field"><label>Kota</label><input v-model="f.kota" class="input" /></div>
-      <div class="field"><label>Kata sandi</label><input v-model="f.password" type="password" class="input" autocomplete="new-password" /><span class="hint">Minimal 8 karakter.</span></div>
+      <div class="field"><label>Kata sandi</label><PasswordInput v-model="f.password" autocomplete="new-password" /><span class="hint">Minimal 8 karakter.</span></div>
 
       <template v-if="f.role === 'buyer'">
         <label class="check" style="margin-bottom: 14px"><input v-model="f.bisnis" type="checkbox" /> Saya membeli untuk bisnis (restoran, toko, katering, UMKM)</label>

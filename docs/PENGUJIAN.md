@@ -2,7 +2,12 @@
 
 ## Status
 - Pemeriksaan sintaks seluruh file backend (`node --check`): lulus.
-- Pengujian menjalankan aplikasi (database, API, tampilan) **belum dilakukan oleh pembuat kode** karena lingkungan pembuatan tidak punya akses internet/database. Jalankan checklist di bawah dan catat hasilnya di kolom Hasil.
+- Pengujian yang menjalankan aplikasi (database, API, tampilan) **belum dilakukan oleh penyusun kode**. Lakukan sendiri lalu catat hasil sebenarnya.
+
+## Uji otomatis alur utama
+`npm run uji` (lokal) atau `npm run uji -- <URL aplikasi>` (online). Hasilnya berupa tabel LULUS/GAGAL per skenario (sekitar 35 skenario). Salin hasil nyata ke laporan; skenario yang GAGAL harus dilaporkan apa adanya lalu diperbaiki dan diuji ulang.
+
+## Uji manual (tampilan dan alur)
 
 ## Checklist alur utama
 | No | Skenario | Hasil |

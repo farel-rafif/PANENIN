@@ -9,7 +9,8 @@
     "db:migrate": "node scripts/migrate.js",
     "db:seed": "node scripts/seed.js",
     "db:seed:demo": "node scripts/seed.js --demo",
-    "db:setup": "node scripts/migrate.js && node scripts/seed.js"
+    "db:setup": "node scripts/migrate.js && node scripts/seed.js",
+    "uji": "node scripts/uji-api.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

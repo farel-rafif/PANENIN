@@ -25,7 +25,7 @@ const checkout = h(async (req, res) => {
 
   const hasil = await dalamTransaksi(async (c) => {
     const items = (await c.query(
-      `SELECT dk.produk_id, dk.jumlah, p.nama, p.satuan, p.petani_id, p.status, p.min_pembelian,
+      `SELECT dk.produk_id, dk.jumlah, p.nama, p.satuan, p.petani_id, p.status, p.min_pembelian, p.is_surplus, p.harga_surplus,
          ${EFEKTIF} AS harga, s.jumlah AS stok, pt.status_verifikasi
        FROM keranjang k
        JOIN detail_keranjang dk ON dk.keranjang_id = k.id
@@ -70,9 +70,9 @@ const checkout = h(async (req, res) => {
       )).rows[0];
       for (const i of daftar) {
         await c.query(
-          `INSERT INTO detail_pesanan (pesanan_id, produk_id, nama_produk, harga_satuan, satuan, jumlah, subtotal)
-           VALUES ($1,$2,$3,$4,$5,$6,$7)`,
-          [ps.id, i.produk_id, i.nama, i.harga, i.satuan, i.jumlah, Math.round(i.harga * i.jumlah)]
+          `INSERT INTO detail_pesanan (pesanan_id, produk_id, nama_produk, harga_satuan, satuan, jumlah, subtotal, surplus)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+          [ps.id, i.produk_id, i.nama, i.harga, i.satuan, i.jumlah, Math.round(i.harga * i.jumlah), Boolean(i.is_surplus && i.harga_surplus !== null)]
         );
         await c.query('UPDATE stok_produk SET jumlah = jumlah - $2, diperbarui_pada = NOW() WHERE produk_id = $1', [i.produk_id, i.jumlah]);
       }
